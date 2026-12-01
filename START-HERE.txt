@@ -1,0 +1,20 @@
+SMART SCAN & PRINT (Python, Windows 10/11)
+
+You need ONE of these to get SmartScanPrint-Setup.exe (I could not build it for you: no Windows here).
+
+A) On a Windows PC (about 10 minutes)
+   1. Install Python 3.12 from python.org (tick "Add python.exe to PATH").
+   2. Optional, for the installer: Inno Setup from jrsoftware.org.
+   3. Double-click build_exe.bat.
+   4. Result: installer\Output\SmartScanPrint-Setup.exe (or dist\SmartScanPrint\SmartScanPrint.exe without Inno Setup).
+
+B) No tools: GitHub
+   Upload this folder (keep .github) to a private repo > Actions > Build > Run workflow > download SmartScanPrint-Setup.
+
+Quick try without building:  pip install -r requirements.txt  then  python run_app.py
+
+STATUS (v1.1.0)
+Tested on Linux: image engine (8 tests), PDF tools (merge, extract, AES password, unlock, export), and the UI wiring
+(a headless test builds every screen and runs open / change look / move page / export / protect / merge).
+NOT yet run on Windows: how the window actually looks (3D tiles, spacing), printing, PDF import with PyMuPDF and the
+scanner (WIA). Expect small visual fixes on first run: send a screenshot of anything that looks wrong.

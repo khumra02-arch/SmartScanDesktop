@@ -1,0 +1,10 @@
+opencv-python-headless
+numpy
+pillow
+img2pdf
+pymupdf
+pypdf
+cryptography
+pywin32; sys_platform == "win32"
+windnd; sys_platform == "win32"
+pyinstaller
