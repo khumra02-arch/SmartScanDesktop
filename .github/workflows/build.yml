@@ -1,0 +1,22 @@
+name: Build Smart Scan & Print
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install -r requirements.txt
+      - run: python tests/test_engine.py
+      - run: python tests/test_pdftools.py
+      - run: python tests/ui_smoke.py
+      - run: python -m PyInstaller --noconfirm --windowed --name SmartScanPrint --icon app.ico --add-data "app.ico;." --hidden-import win32timezone --hidden-import win32com.client --hidden-import windnd --hidden-import pypdf --collect-submodules cryptography run_app.py
+      - run: choco install innosetup -y --no-progress
+      - run: iscc installer\SmartScanPrint.iss
+      - uses: actions/upload-artifact@v4
+        with: { name: SmartScanPrint-Setup, path: installer/Output/SmartScanPrint-Setup.exe }
+      - uses: actions/upload-artifact@v4
+        with: { name: SmartScanPrint-Portable, path: dist/SmartScanPrint }
